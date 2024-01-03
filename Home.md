@@ -674,6 +674,74 @@ Then test the proxy by entering the command `proxychains firefox ‘website’.`
 
 ### **12.Reporting tools:**
 
+**_12.1 Recordmydesktop_**
+
+* RecordMyDesktop is a screen recording application commonly used in Linux distributions, including Kali Linux, to capture the desktop screen activity.
+
+* It allows users to record a video of their desktop sessions, which can be useful for creating tutorials, demonstrations, or documenting specific tasks.
+
+`Recordmydesktop`
+
+_This command starts the recording process. After executing this command, RecordMyDesktop will prompt you to select the area of the screen we want to record._
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/480ef905-4c87-4e0d-a7ff-444bd829c566)
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/d87d0a69-7fce-4a4f-a26e-167b3102af4f)
+
+
+**_12.2 pipal:_**
+
+Pipal is a password analysis and research tool used to analyze password lists and patterns, providing insights into password security and helping identify common or weak passwords.
+
+Create a textfile (wordlist.txt) which contains various variations of passwords.
+
+**_And we obtain the analysis of the passwords that are present in the wordfile.txt._**
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/7d28389d-f5d2-40ec-bb67-4f7330d24a0e)
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/1efe601b-4ce9-4cdd-ac04-a62286d449c6)
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/c02b450d-7bda-42df-812a-02d679ad2f3c)
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/7a5370e3-022a-4592-9a6f-68979254383a)
+
+
+**_12.3 Cutycapt:_**
+
+Cutycapt is a command-line utility that captures web pages and renders them into various image formats using the WebKit rendering engine.
+
+It's useful for taking screenshots of web pages, including those with dynamic content or JavaScript elements.
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/b11a6be7-6719-4c23-a226-27363a058a3c)
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/930ed4d6-c26f-4896-a70a-a44748b7f750)
+
+**The image will stored under the name goo.png in the current directory**
+**We can specify fileformats like pdf, jpg, jpeg etc**
+
+`Similarly we can specify the dimension as per our need.`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/2a065299-a513-4b39-9173-a67ab6253e7e)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
