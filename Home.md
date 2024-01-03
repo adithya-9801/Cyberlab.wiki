@@ -186,6 +186,257 @@ WhatWeb identifies websites. It recognises web technologies including content ma
 ![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/affcc77a-ca6a-450f-8b19-28c2322bd0cc)
 
 
+_**4 SQLMAP:**_
+
+SQLMap is an extremely useful tool for penetration testing and security assessments, especially for identifying and exploiting SQL injection vulnerabilities in web applications.
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/23120b91-6bdb-4653-a071-8884ae251d63)
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/43cc41aa-e4e3-423d-a487-c5ce50d57b4a)
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/53d1ab9a-f255-4a6e-a106-5d034580faa4)
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/58feadaa-e8fc-49a4-99b5-48839408270c)
+
+
+For this Demonstration Metasploitable DVWA Server has been hosted and in the SQL Injection Field from where we are going to extract the entire Database Table entries with the current cookies logined as admin/password credentials.
+
+
+### **5. Password Attacks:**
+
+### _**5.1 Hash Identifier**_
+
+It used to identify the type of hashes that is given as input further based on the hash information we can crack hash using any other tools.
+
+We are going to use the following password and we get the respective hash.
+String: 12345678
+MD5 hash : 25d55ad283aa400af464c76d713c07ad
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/c9862f3c-d65a-43ef-809c-3ad4debef1f7)
+
+
+**_5.2 Hashcat_**
+
+It is tool that is used for cracking the password hashes
+
+Suppose we have a password that is encrypted by md5 hash: 
+
+`25d55ad283aa400af464c76d713c07ad`
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/20a486f5-c724-4783-bfa4-d02b09c70dcf)
+
+_the output of the password.txt is stored under cracked2.txt._
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/0f368a35-2e60-43ea-9c66-2c8543e47cd6)
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/bbc4adaa-f8c9-4c01-83fe-d03dbc15c682)
+
+Here we can see that it showing that the password is cracked now if we try to read the output file by **_sudo cat cracked2.txt_**
+
+
+5.3 Medussa
+
+* Medusa is a modular, speedy, and parallel, login brute-forcer. 
+
+* It is a very powerful and lightweight tool. Medusa tool is used to brute-force credentials in as many protocols as possible which eventually lead to remote code execution.
+
+**_Before implementing medusa we are going to create a new user 'test' and then start the ssh service_**
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/ff85531b-2e83-48af-a7cd-00fc7150a3b0)
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/87fa217d-f4ba-4145-b1ba-107bbe67734b)
+
+**_This is command used here -h specify the host -u for username -P for password list -M for specifying the service -n to specify the port and we can see here that the password is 12345678_**
+
+
+### **6. Wireless Attacks**
+
+**_6.1 Wifite_**
+
+Wifite is a Python script used for automated wireless auditing and cracking of WEP, WPA, and WPS encrypted networks. It streamlines the process of scanning and attacking wireless networks by automating tasks like capturing handshakes and performing dictionary or brute-force attacks on password security.
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/9e2869db-9e86-4212-9f20-e632b56aed09)
+
+The Above command will list all the wireless devices we need to choose the device and it performs deauth attack on the clients then captures the handshake and try to crack the password by brute force method.
+
+
+**_6.2 Aircrack-ng_**
+
+
+* Aircrack-ng is a powerful suite of tools for assessing and cracking Wi-Fi security. It includes utilities for capturing wireless packets, analyzing WEP and WPA/WPA2 handshakes, and performing dictionary or brute-force attacks to recover Wi-Fi passwords. 
+
+* Aircrack-ng is widely used by security professionals and ethical hackers to test the vulnerability of wireless networks, helping improve their security.
+
+* First step is to change the wireless adapter to monitor mode, type the following command: **_airmon-ng start wlan0 _**
+
+* To list all the available networks, type the following command: airodump-ng
+
+* It displays wifi with BSSID Channel Number, etc. We can select any BSSID and we can monitor it by typing the command: 
+
+**_airodump-ng -c 10 --bssid of the network -w interface name_**
+
+* It shows the information about the station that is connected to us can send the deauthentication codes and capture the handshake. 
+
+* For sending the deauthentication following the command: **_aireplay-ng -0 2 -a _STATION BSSID_ -c _NETWORK BSSID_ wireless interface._ **
+
+It waits and capture the packet and using the .pcap file we can crack the password.
+
+
+**_6.3 Reaver_**
+
+* Reaver is a command-line tool designed for brute-force attacks on Wi-Fi Protected Setup (WPS) enabled routers. It exploits vulnerabilities in the WPS protocol to recover the router's WPA/WPA2 passphrase. 
+
+* Reaver automates the process by attempting numerous PIN combinations, making it effective against routers with weak or default WPS PINs.
+
+_To list all the available networks, type the following command: _
+
+`sudo airodump-ng wlan0mon`
+
+From the list of Available devices, Choose and Device with BSSID and we give the input to the reaver and tries to brute force the password.
+
+`sudo reaver -i wlan0mon -b 7C:45:D0:0B:60:E8 -v` this command will bruteforce password.
+
+
+
+ ### **7. Reverse Engineering:**
+
+**_7.1 NASM_**
+
+* NASM stands for Netwide Assembler. 
+
+* It's a popular assembler for the x86 architecture used in many Unix-like operating systems, including Linux.
+
+* NASM take assembly language code, which is a low-level programming language that closely maps to machine code, and convert it into machine code or object code that a computer's processor can understand and execute.
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/e0329a9e-7442-4b5a-88a9-9e299c637721)
+
+we have created a sample assembly language code that prints `hello world` when executed.
+the program will be stored by the format `.asm`
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/a4602668-cf72-469a-8d31-e1624c277be8)
+
+
+_Execution:_
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/892e4a7d-c246-43a1-ae30-505c031155f8)
+
+_We have used NASM to assemble the code and create an executable file and then run the generated executable._
+
+_We will get the output as Hello, World!_
+
+**For reverse engineering purpose we can use tools like objdump or radare2 to get the generated binary.**
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/71384295-b303-4853-a60d-40417a0366c0)
+
+
+**7.2 Radare2:**
+
+* Radare2 is an open-source framework for reverse engineering and binary analysis. 
+
+* It provides a comprehensive set of tools for examining, analyzing, and understanding binary files.
+
+* Utilities available in Radare2 are mentioned below:
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/6be24ab7-e599-47a6-bffb-b7493818bdd7)
+
+`rasm2 -d <hexadecimal>`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/f2f007d1-8360-49a1-ae40-9f2d0fca62b2)
+
+
+_option -d_, disassemble from hexpair bytes. 
+
+*For example, 90 corresponds to a nop operation.
+*And if we want to retrieve the hexadecimal code of an instruction;
+*`rasm2 "<instruction>"`
+
+_Create a simple c program for analysing the working of radare2._
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/1fe3ec5a-6100-4280-b2ed-3ffa2bd13880)
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/adf92f4b-08f2-4164-9490-48472b36fc30)
+
+
+**_Disassembling the Binary_**
+
+At this point, analyze the whole code:
+`aa (Analyze All)`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/a34dec96-b595-4262-9207-6a77ded31158)
+
+
+**_7.3 CLANG:_**
+
+* Clang is not specifically a Kali Linux tool, but rather a C language compiler and toolchain developed as part of the LLVM (Low-Level Virtual Machine) project.
+
+* Clang serves as a C, C++, and Objective-C compiler. It's known for its efficiency, fast compilation times, and its focus on providing useful and descriptive error messages.
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/965a9064-d40b-4d28-8679-ef742c75f5d4)
+
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/442f6caf-9116-452b-97d3-eb84aab04c89)
+
+`Optimization: Clang offers various optimization options (-O1, -O2, -O3) to enhance code performance.`
+
+`-Wall: Enables almost all common compiler warnings.`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/73c1260b-bdec-4984-aa86-ddc34a722b29)
+
+`-Werror: Treats all warnings as errors, halting compilation when any warning is encountered`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/293ea569-976d-4698-8d96-f5caba5c0382)
+
+`Specific Warning Control: Clang allows enabling or disabling specific warnings using -W or -Wno followed by the warning name or category.`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/5dbd0c83-226f-4d98-b91f-a36928b2a662)
+
+_Target Architecture Options:_
+
+`-march: Specifies the target architecture for which to generate code.`
+
+![image](https://github.com/adithya-9801/Cyberlab/assets/103358857/7d75afd5-bba6-43ae-acea-e15076cca6ce)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
